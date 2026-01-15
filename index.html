@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Production Pipeline - Case Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2d3748;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .intro-content p {
+            margin-bottom: 20px;
+        }
+
+        .pipeline-steps {
+            background: white;
+        }
+
+        .step {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .step h3 {
+            display: inline-block;
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            color: #4a5568;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+        }
+
+        .portfolio-content {
+            padding: 25px;
+        }
+
+        .portfolio-content h3 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .portfolio-content p {
+            color: #4a5568;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .portfolio-link:hover {
+            color: #764ba2;
+        }
+
+        .highlights {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .highlights .section-title {
+            color: white;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .highlight-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .highlight-card h4 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .highlight-card p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .cta-section {
+            background: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 5px 5px 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Website Production Pipeline</h1>
+        <p>Industrializing Web Development: From Template Selection to Production-Ready Sites</p>
+    </div>
+</header>
+
+<section class="intro-section">
+    <div class="container">
+        <h2 class="section-title">Case Study Overview</h2>
+        <div class="intro-content">
+            <p>With extensive experience in web development, I've been focusing on standardizing and optimizing the entire website production workflow. The modern industry increasingly demands standardization across development layers—frameworks, containerization, code formatting standards, and more.</p>
+
+            <p>Over the past several years, I've been building expertise in typifying web development processes, optimizing each production step, and designing methods for further automation and ecosystem integration. This includes applying machine learning techniques at intermediate stages that bridge sales with prototyping, design mockups or leveraging ready-made designs from template libraries, and subsequent steps like content population, publication, CI/CD, and deployment.</p>
+
+            <p>This case study presents a focused look at implementing "templated" websites for custom orders—a systematic approach to website cloning that balances customization with efficiency. Below, I outline the main stages we discussed and share examples of the results we achieved. While this is a surface-level view, beneath the hood were many lessons learned and a deep understanding of how to break down the production pipeline into stages and execute them effectively.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section pipeline-steps">
+    <div class="container">
+        <h2 class="section-title">The 6-Stage Production Pipeline</h2>
+
+        <div class="step">
+            <span class="step-number">1</span>
+            <h3>Detailed Client Briefing & Quiz Development</h3>
+            <div class="tag">Research</div>
+            <div class="tag">CMS Integration</div>
+            <div class="tag">Data Architecture</div>
+            <p>Comprehensive client questionnaires and brief development—not formal, but detailed with emphasis on actual data that will populate the prospective template. This phase revealed the volume of work needed to create brief-quizzes (with hints toward CMS integration). We mapped out the architecture and specific solutions upon which this stage would be built.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <h3>Template Selection & Technical Validation</h3>
+            <div class="tag">Frontend Analysis</div>
+            <div class="tag">Feasibility Assessment</div>
+            <div class="tag">Automation Potential</div>
+            <p>Template selection with client approval—from template marketplaces or any valid website. A frontend specialist pre-screened templates offered to clients for implementation feasibility. Pitfalls included packed layouts, complex animations, etc., which prevented project delivery within required budgets and timelines. We realized technical expertise was essential—implementing "any" donor site wasn't cost-effective. This expertise can be automated using native parsing and regex analysis, or naturally, with existing free and simple GPT models.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <h3>Donor Site Cloning Implementation</h3>
+            <div class="tag">Expert Development</div>
+            <div class="tag">Code Analysis</div>
+            <div class="tag">2-3 Day Turnaround</div>
+            <p>Multi-faceted stage requiring the highest developer expertise. Navigation through numerous plugins, frameworks, and most importantly—easy reading of others' (including poorly designed) code, which in itself is not a trivial task. Fortunately, my experience included such masochistic work phases, which I consider a strength. All of the above allowed template adaptation within 2-3 days to a level ready for CMS integration.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <h3>CMS Integration (OctoberCMS)</h3>
+            <div class="tag">Laravel Core</div>
+            <div class="tag">Flexibility</div>
+            <div class="tag">Scalability</div>
+            <p>We chose OctoberCMS, which deserves separate discussion—briefly: flexibility and scalability. Essentially, Laravel is currently the core of web development. In practice, depending on the website, this stage took from several hours to a day, provided there was a content plan and actual content available.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <h3>Initial Content Population</h3>
+            <div class="tag">GPT Integration</div>
+            <div class="tag">SEO Optimization</div>
+            <div class="tag">Image Processing</div>
+            <p>Using GPT for text generation and editing client images, including prospective SEO tasks. Typically took several hours, including time for CMS population.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">6</span>
+            <h3>Publication & Production Deployment</h3>
+            <div class="tag">Git Workflow</div>
+            <div class="tag">Bash Automation</div>
+            <div class="tag">CI/CD Ready</div>
+            <p>This stage was implemented manually using Git and some automation macros on the server side (bash scripts). In current reality, this stage should naturally be replaced with full-fledged CI/CD.</p>
+        </div>
+    </div>
+</section>
+
+<section class="highlights">
+    <div class="container">
+        <h2 class="section-title">Key Achievements</h2>
+        <div class="highlight-grid">
+            <div class="highlight-card">
+                <h4>2-3</h4>
+                <p>Days to CMS-ready template adaptation</p>
+            </div>
+            <div class="highlight-card">
+                <h4>12</h4>
+                <p>Hours for complete site deployment (fastest case)</p>
+            </div>
+            <div class="highlight-card">
+                <h4>6</h4>
+                <p>Optimized pipeline stages</p>
+            </div>
+            <div class="highlight-card">
+                <h4>100%</h4>
+                <p>Process standardization achieved</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Portfolio Examples</h2>
+        <p style="text-align: center; color: #4a5568; margin-bottom: 30px;">Selected projects demonstrating the production pipeline in action</p>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-image">B</div>
+                <div class="portfolio-content">
+                    <h3>Barma.su</h3>
+                    <p>Visual rebuild focused on speed optimization and localization. Complete frontend reconstruction with performance enhancements.</p>
+                    <a href="https://barma.su" target="_blank" class="portfolio-link">View Project →</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">T</div>
+                <div class="portfolio-content">
+                    <h3>TOS-RUS.ru</h3>
+                    <p>Lightning-fast marketplace template transfer, CMS integration, and initial content creation—all within 12 hours from start to finish.</p>
+                    <a href="https://tos-rus.ru" target="_blank" class="portfolio-link">View Project →</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">M</div>
+                <div class="portfolio-content">
+                    <h3>MVConsalt.ru</h3>
+                    <p>Clean HTML/CSS reconstruction from an existing design. Pixel-perfect implementation with optimized code structure.</p>
+                    <a href="https://mvconsalt.ru/" target="_blank" class="portfolio-link">View Project →</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">&lt;/&gt;</div>
+                <div class="portfolio-content">
+                    <h3>GitHub Theme Code</h3>
+                    <p>Example of a structured theme build (OctoberCMS) demonstrating code organization standards and best practices.</p>
+                    <a href="#" class="portfolio-link">View Repository →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Let's Collaborate</h2>
+        <p>I'm always excited to discuss similar creative and professional challenges. If you're working on website production optimization, template systems, or automation pipelines, I'd be happy to share more detailed materials including Figma edits, rebuild details, recordings, tracker tasks, and more.</p>
+
+        <div class="cta-links">
+            <a href="https://nero1218.tech/cv/index.html" target="_blank" class="btn btn-primary">View Full CV</a>
+            <a href="#" class="btn btn-secondary">Get In Touch</a>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.95rem; color: #718096;">
+            <em>Special thanks to the anonymous Upwork client from Wilmington, USA, whose interesting challenge motivated me to share this case study. I'll continue expanding this description as time permits—there's much more fascinating detail to explore.</em>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Website Production Pipeline Case Study. All rights reserved.</p>
+        <p style="margin-top: 10px;">Stay connected. Success in your work!</p>
+    </div>
+</footer>
+</body>
+</html>
